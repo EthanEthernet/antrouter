@@ -1,0 +1,133 @@
+<!doctype html>
+<!-- Marketing compositions for AntRouter. Mandu is drawn by the game's own renderer (src/mandu.js), so every image
+     shows the real character, scenes and gear. Open with ?a=cover|hero|poster|tile|marquee|shot&... ;
+     marketing/build-assets.py screenshots each one at its exact size. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AntRouter marketing studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500..700&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#130F22;--ink:#EFEAFF;--muted:#C6BEDF;--accent:#B99BF2;--gold:#F5B82E;--pink:#F59AB0;--line:rgba(220,205,255,.16);
+    --claude:#9B7BEA;--gpt:#3FBF7A;--gemini:#4C8DF5}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .canvas{position:relative;overflow:hidden;
+    background:radial-gradient(1200px 800px at 85% 15%,#2A1B47 0%,transparent 60%),radial-gradient(1000px 700px at 5% 95%,#0F2A3F 0%,transparent 60%),var(--bg)}
+  .canvas.light{--bg:#FBF4EC;--ink:#2B2140;--muted:#54486B;--line:#E2D5E0;
+    background:radial-gradient(900px 600px at 90% 10%,#E6DCFF 0%,transparent 60%),radial-gradient(900px 600px at 0% 100%,#FFE3C7 0%,transparent 60%),var(--bg)}
+  .logo{font:700 1em/0.95 "Fredoka",sans-serif;letter-spacing:-.02em;margin:0}
+  .logo b{color:var(--gold);font-weight:700}
+  .ants{font:500 1em/1 "JetBrains Mono",monospace;letter-spacing:.35em;white-space:nowrap}
+  .ants i{font-style:normal}.c{color:var(--claude)}.g{color:var(--gpt)}.m{color:var(--gemini)}
+  .tag{font:600 1em/1.2 "Fredoka",sans-serif;color:var(--ink)}
+  .tag em{font-style:normal;color:var(--gold)}
+  .muted{color:var(--muted)}
+  .pill{display:inline-flex;align-items:center;gap:.5em;border-radius:999px;padding:.7em 1.3em;font:600 1em/1 "Fredoka",sans-serif;white-space:nowrap}
+  .pill.go{background:linear-gradient(100deg,#E8789A,#F5B82E);color:#2A1600;box-shadow:0 10px 30px -10px rgba(245,154,176,.55)}
+  .pill.ghost{border:2px solid var(--line);color:var(--ink)}
+  /* Mandu's terminal, as in the game */
+  .term{background:#0B1120;border:1px solid #26314D;border-radius:22px;overflow:hidden;box-shadow:0 40px 90px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.04)}
+  .term[data-scene="night"]{background:#060A1C}.term[data-scene="desert"]{background:#1C130B}.term[data-scene="campus"]{background:#081428}
+  .bar{display:flex;align-items:center;gap:.55em;padding:.85em 1.1em;border-bottom:1px solid #26314D;font-size:var(--bar,14px)}
+  .bar i{width:1em;height:1em;border-radius:50%;display:block}
+  .bar i:nth-child(1){background:#FF5F57}.bar i:nth-child(2){background:#FEBC2E}.bar i:nth-child(3){background:#28C840}
+  .bar span{margin-left:.6em;font:500 .95em/1 "JetBrains Mono",monospace;color:#8B96AE;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  pre{margin:0;padding:1.4em 0 1.1em;color:#E7D2B4;font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;line-height:1;white-space:pre;overflow:hidden;text-align:center}
+  /* a result card, worded exactly as the game words this pick */
+  .card{background:rgba(255,255,255,.96);color:#2B2140;border-radius:22px;padding:1.2em 1.4em;box-shadow:0 30px 70px -25px rgba(0,0,0,.7);font-size:var(--card,16px)}
+  .card .k{font-size:.8em;color:#54486B}
+  .card h3{margin:.15em 0 .25em;font:700 1.7em/1.05 "Fredoka",sans-serif;display:flex;align-items:center;gap:.4em}
+  .card h3 i{width:.55em;height:.55em;border-radius:50%;background:var(--claude);display:block}
+  .card .sure{font-weight:700;margin:.5em 0 .2em}
+  .card p{margin:0;line-height:1.35}
+  .card .row{display:flex;gap:.5em;margin-top:.9em;flex-wrap:wrap}
+  .card .chip{border:1.5px solid #E2D5E0;border-radius:999px;padding:.35em .8em;font-size:.82em;display:flex;align-items:center;gap:.4em}
+  .card .chip i{width:.6em;height:.6em;border-radius:50%;display:block}
+  .card .chip.on{border-color:var(--claude);background:rgba(155,123,234,.12)}
+  .step{display:flex;gap:.8em;align-items:flex-start}
+  .step b{font:700 1.25em/1 "Fredoka",sans-serif;color:var(--gold);min-width:1.2em}
+  .step h4{margin:0 0 .2em;font:600 1.25em/1.1 "Fredoka",sans-serif}
+  .step p{margin:0;line-height:1.35;color:var(--muted)}
+  .shot{display:block;border-radius:18px;box-shadow:0 30px 70px -25px rgba(0,0,0,.75);border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="../src/models.js"></script>
+<script src="../src/mandu.js"></script>
+<script>
+const A=window.AntRouter, Q=new URLSearchParams(location.search), $=s=>document.querySelector(s);
+const ANTS='<span class="ants"><i class="c">ж</i><i class="g">ж</i><i class="m">ж</i><i class="c">ж</i><i class="m">ж</i><i class="g">ж</i></span>';
+// Draws the real Mandu into host. font = character size in px (the art is 104 x 44 characters).
+function mandu(host,o){
+  o=Object.assign({worn:[],belly:{Claude:6,GPT:3,Gemini:4},pick:'sonnet',font:10,status:'mandu — found claude sonnet: a likely pick',hud:{index:3,name:'Trailblazer',fill:8,crumbs:240},bar:14},o);
+  const scene=['night','desert','campus'].find(s=>o.worn.includes(s))||'';
+  host.innerHTML=`<div class="term" data-scene="${scene}" style="--bar:${o.bar}px"><div class="bar"><i></i><i></i><i></i><span>${o.status}</span></div><pre></pre></div>`;
+  const pre=host.querySelector('pre'), mem={d:{belly:o.belly},get(k,f){return k in this.d?this.d[k]:f},set(k,v){this.d[k]=v}};
+  const m=A.mandu.createMandu({screen:pre,status:{textContent:''},reduce:true,calm:true,store:mem,maxFont:o.font,getWorn:id=>o.worn.includes(id),getHud:()=>o.hud});
+  if(o.pick)m.routeTo(A.models.MODELS.find(x=>x.id===o.pick));
+  window.removeEventListener('resize',m.fit);pre.style.fontSize=o.font+'px';
+  return m}
+const CARD=(fs)=>`<div class="card" style="--card:${fs}px">
+  <div class="k">Mandu picked</div><h3><i></i>Claude Sonnet</h3>
+  <div class="k">Reads as code, complexity medium. Runner-up: Claude Opus.</div>
+  <p class="sure">Likely pick.</p><p>Claude Sonnet is the strongest fit for code at this difficulty.</p>
+  <div class="row"><span class="chip"><i style="background:#9B7BEA"></i>Claude Opus</span><span class="chip on"><i style="background:#B99BF2"></i>Claude Sonnet</span><span class="chip"><i style="background:#3FBF7A"></i>GPT flagship</span></div></div>`;
+const PROMPT=(fs)=>`<div class="card" style="--card:${fs}px;padding:.9em 1.2em"><div class="k">Your prompt</div><p style="font-size:1.15em;margin-top:.25em">Fix this off-by-one bug in my Python loop</p></div>`;
+const STEPS=[['1','Ask','Type what you’d ask Claude, ChatGPT or Gemini.'],['2','Route','Mandu picks the best model, says why and how sure, and swallows an ant in its color.'],['3','Steer','Agree with Good route or pick another model. Mandu learns either way.']];
+const W={cover:[630,500],hero:[1920,1080],poster:[1200,1800],tile:[440,280],marquee:[1400,560],shot:[1280,800],thumb:[1280,720]};
+const a=Q.get('a')||'hero', [w,h]=W[a], root=$('#root');
+root.className='canvas'+(Q.get('light')?' light':'');root.style.width=w+'px';root.style.height=h+'px';
+const box=(css,html)=>{const d=document.createElement('div');d.style.cssText='position:absolute;'+css;d.innerHTML=html||'';root.appendChild(d);return d};
+
+if(a==='cover'){   // itch.io cover, 630 x 500
+  box('left:34px;top:30px;font-size:66px','<h1 class="logo">Ant<b>Router</b></h1>');
+  box('left:36px;top:104px;font-size:19px;width:560px','<div class="tag">You bring the prompt. <em>Mandu finds the trail.</em></div>');
+  mandu(box('left:28px;top:152px;width:574px'),{worn:['campus','grad'],font:7.2,bar:11,status:'mandu — found claude sonnet'});
+}
+if(a==='hero'){    // website / store hero, 1920 x 1080
+  box('left:120px;top:150px;font-size:22px;letter-spacing:.14em;text-transform:uppercase;color:#C6BEDF;font-weight:600','A cozy companion game for picking the right AI');
+  box('left:114px;top:200px;font-size:150px','<h1 class="logo">Ant<b>Router</b></h1>');
+  box('left:122px;top:358px;font-size:30px',ANTS);
+  box('left:120px;top:420px;width:720px;font-size:46px','<div class="tag">You bring the prompt.<br><em>Mandu finds the trail.</em></div>');
+  box('left:120px;top:560px;width:690px;font-size:25px;line-height:1.45','<p class="muted" style="margin:0">Type the prompt you’d give an AI. Mandu the ASCII anteater picks the best of seven models across Claude, ChatGPT and Gemini, tells you why and how sure, and learns every time you steer him.</p>');
+  box('left:120px;top:760px;font-size:26px;display:flex;gap:18px','<span class="pill go">Play free in your browser</span><span class="pill ghost">Chrome extension</span>');
+  box('left:122px;top:868px;font-size:19px','<span class="muted">No account. No API key. Routing happens on your computer.</span>');
+  mandu(box('left:900px;top:120px;width:920px'),{worn:['night','bandana','hat'],font:13.6,bar:17});
+  box('left:1210px;top:735px;width:600px',CARD(19));
+}
+if(a==='poster'){  // print poster, 1200 x 1800 css px, saved at 2x = 2400 x 3600 (24 x 36 in at 100 dpi)
+  box('left:0;right:0;top:86px;text-align:center;font-size:178px','<h1 class="logo">Ant<b>Router</b></h1>');
+  box('left:0;right:0;top:288px;text-align:center;font-size:34px',ANTS);
+  box('left:0;right:0;top:350px;text-align:center;font-size:54px','<div class="tag">You bring the prompt.<br><em>Mandu finds the trail.</em></div>');
+  mandu(box('left:90px;top:520px;width:1020px'),{worn:['campus','grad','bandana'],font:15.4,bar:19,status:'mandu — found claude sonnet: a likely pick'});
+  box('left:610px;top:1010px;width:530px',CARD(17));
+  box('left:100px;top:1345px;width:1000px;font-size:23px;display:grid;grid-template-columns:repeat(3,1fr);gap:34px',STEPS.map(s=>`<div class="step" style="flex-direction:column;gap:.4em"><b style="font-size:1.6em">${s[0]}</b><div><h4>${s[1]}</h4><p>${s[2]}</p></div></div>`).join(''));
+  box('left:0;right:0;top:1590px;text-align:center;font-size:30px','<span class="pill go">Play free: ethanethernet.github.io/antrouter</span>');
+  box('left:0;right:0;top:1680px;text-align:center;font-size:21px','<span class="muted">Website and Chrome extension · No account · No API key · Picks among Claude, ChatGPT and Gemini</span>');
+  box('left:0;right:0;top:1738px;text-align:center;font-size:17px;letter-spacing:.12em;text-transform:uppercase','<span class="muted">Made at UC Irvine · INF 151 Group 28</span>');
+}
+if(a==='tile'){    // Chrome Web Store small promo tile, 440 x 280
+  box('left:22px;top:30px;font-size:41px','<h1 class="logo">Ant<b>Router</b></h1>');
+  box('left:24px;top:86px;font-size:16px;width:200px;line-height:1.25','<div class="tag">You bring the prompt.<br><em>Mandu finds the trail.</em></div>');
+  box('left:24px;top:226px;font-size:14px',ANTS);
+  mandu(box('left:232px;top:48px;width:300px'),{worn:['night'],font:4.3,bar:8,status:'mandu'});
+}
+if(a==='marquee'){ // Chrome Web Store marquee, 1400 x 560
+  box('left:80px;top:96px;font-size:104px','<h1 class="logo">Ant<b>Router</b></h1>');
+  box('left:84px;top:212px;font-size:24px',ANTS);
+  box('left:82px;top:266px;width:560px;font-size:36px','<div class="tag">You bring the prompt.<br><em>Mandu finds the trail.</em></div>');
+  box('left:82px;top:386px;width:540px;font-size:20px;line-height:1.45','<p class="muted" style="margin:0">Mandu picks the best AI model for your prompt, says why, and learns when you steer. One click away in your toolbar.</p>');
+  mandu(box('left:700px;top:46px;width:640px'),{worn:['night','bandana'],font:9.4,bar:12});
+}
+if(a==='shot'||a==='thumb'){  // a real game screenshot on brand background with a caption
+  const img=Q.get('img'), cap=Q.get('cap')||'';
+  box(`left:0;right:0;top:${a==='thumb'?40:46}px;text-align:center;font-size:${a==='thumb'?38:40}px`,`<div class="tag">${cap}</div>`);
+  const iw=+(Q.get('iw')||900);
+  box(`left:${(w-iw)/2}px;top:${a==='thumb'?120:130}px;width:${iw}px`,`<img class="shot" src="${img}" style="width:100%">`);
+}
+document.fonts.ready.then(()=>{document.body.dataset.ready='1'});
+</script>
+</body>
+</html>

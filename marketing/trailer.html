@@ -1,0 +1,74 @@
+<!doctype html>
+<!-- AntRouter promotional trailer (about 40 s at 1280 x 720). Title cards are drawn here; every gameplay shot is the
+     real game (../index.html) running in a frame and driven by this script. marketing/record-videos.py records it. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AntRouter trailer</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500..700&family=Public+Sans:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#130F22;color:#EFEAFF;font-family:"Public Sans",sans-serif}
+  .bg{position:absolute;inset:0;background:radial-gradient(900px 600px at 85% 10%,#2A1B47,transparent 60%),radial-gradient(800px 600px at 5% 100%,#0F2A3F,transparent 60%),#130F22}
+  .card{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;transition:opacity .6s ease}
+  .card.on{opacity:1}
+  .big{font:700 64px/1.1 "Fredoka",sans-serif;letter-spacing:-.01em}
+  .mid{font:600 40px/1.2 "Fredoka",sans-serif}
+  .small{font:500 22px/1.4 "Public Sans",sans-serif;color:#C6BEDF}
+  .logo{font:700 132px/1 "Fredoka",sans-serif;letter-spacing:-.02em}.logo b{color:#F5B82E}
+  .gold{color:#F5B82E}.c{color:#9B7BEA}.g{color:#3FBF7A}.m{color:#4C8DF5}
+  .ants{font:500 34px/1 "JetBrains Mono",monospace;letter-spacing:.4em;margin-top:18px;white-space:nowrap}
+  .ants i{font-style:normal;display:inline-block;opacity:0;transform:translateX(-30px);transition:all .4s ease}
+  .ants.on i{opacity:1;transform:none}
+  .pill{display:inline-block;border-radius:999px;padding:14px 28px;font:600 26px/1 "Fredoka",sans-serif;background:linear-gradient(100deg,#E8789A,#F5B82E);color:#2A1600;margin-top:34px}
+  #game{position:absolute;left:0;top:0;width:1280px;height:720px;border:0;opacity:0;transition:opacity .5s ease}
+  #game.on{opacity:1}
+  #cap{position:absolute;left:50%;bottom:34px;transform:translate(-50%,20px);max-width:1100px;padding:16px 30px;border-radius:18px;
+    background:rgba(19,15,34,.92);border:2px solid #F5B82E;font:600 32px/1.25 "Fredoka",sans-serif;text-align:center;
+    opacity:0;transition:all .4s ease;box-shadow:0 20px 50px -15px rgba(0,0,0,.7);white-space:nowrap}
+  #cap.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="card" id="c1"><div class="big">Not sure which AI to ask?</div><div class="mid" style="margin-top:26px"><span class="c">Claude</span>? <span class="g">ChatGPT</span>? <span class="m">Gemini</span>?</div></div>
+<div class="card" id="c2"><div class="logo">Ant<b>Router</b></div><div class="ants" id="ants"><i class="c">ж</i><i class="g">ж</i><i class="m">ж</i><i class="c">ж</i><i class="m">ж</i><i class="g">ж</i></div><div class="mid" style="margin-top:30px">Meet Mandu, the anteater who finds the trail.</div></div>
+<iframe id="game" title="AntRouter"></iframe>
+<div class="card" id="c3"><div class="logo" style="font-size:110px">Ant<b>Router</b></div>
+  <div class="mid" style="margin-top:22px">You bring the prompt. <span class="gold">Mandu finds the trail.</span></div>
+  <div class="pill">Play free in your browser · Chrome extension</div>
+  <div class="small" style="margin-top:22px">ethanethernet.github.io/antrouter · No account · No API key</div></div>
+<div id="cap"></div>
+<script>
+const $=id=>document.getElementById(id), wait=ms=>new Promise(r=>setTimeout(r,ms));
+const show=(id,on)=>$(id).classList.toggle('on',on);
+async function cap(text,ms){$('cap').textContent=text;show('cap',true);await wait(ms);show('cap',false);await wait(350)}
+// A save mid-way through the game: Lv3 Tracker, gear on, ants in the belly, enough crumbs for a scene.
+const SAVE={prog:{econ:2,xp:410,crumbs:210,owned:['bow','hat','bandana'],worn:{bandana:true},badges:['first','reroute','good','tri'],
+  fams:['Claude','GPT','Gemini'],routes:14,qdone:6,laps:9,quests:[{id:'r5',n:2},{id:'c1',n:0},{id:'s1',n:0}]},belly:{Claude:7,GPT:4,Gemini:5},theme:'light'};
+async function run(){
+  await document.fonts.ready;
+  localStorage.clear();for(const k in SAVE)localStorage.setItem('antrouter:'+k,JSON.stringify(SAVE[k]));
+  // The game loads behind the title cards, so the trailer opens straight on the first card.
+  const f=$('game'), loaded=new Promise(r=>f.onload=r);f.src='../index.html';
+  show('c1',true);await wait(3200);show('c1',false);await wait(500);
+  show('c2',true);await wait(400);$('ants').classList.add('on');await wait(3000);show('c2',false);
+  await loaded;await wait(400);
+  const G=f.contentWindow, D=G.document, q=s=>D.querySelector(s);
+  const type=async(t)=>{const ta=q('#prompt');ta.value='';ta.focus();for(const ch of t){ta.value+=ch;ta.dispatchEvent(new G.Event('input'));await wait(34)}};
+  q('#launchStart').click();show('game',true);await wait(900);
+  cap('Type the prompt you’d give an AI',2200);await type('Fix this off-by-one bug in my Python loop');await wait(400);
+  q('#go').click();await wait(500);
+  await cap('Mandu picks the best of 7 models across Claude, ChatGPT and Gemini',3400);
+  await cap('He tells you why, and how sure he is',3000);
+  q('#result .chip[data-id="gpt"]').click();await wait(400);
+  await cap('Disagree? Steer him. That trail gets stronger.',3200);
+  q('#tab-shop').click();G.scrollTo({top:q('.tabbar').getBoundingClientRect().top+G.scrollY-20,behavior:'smooth'});await wait(900);
+  q('[data-buy="night"]').click();await wait(300);
+  await cap('Earn crumbs, level up, dress him up',3000);
+  q('#zot').click();await cap('Zot! Zot! Zot!',2200);
+  show('game',false);await wait(300);show('c3',true);await wait(5200);
+  window.__done=true}
+run();
+</script>
+</body>
+</html>
