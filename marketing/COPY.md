@@ -24,8 +24,8 @@ Second line, for places that need a category: *A cozy companion game for picking
 | Tags | cozy, cute, ascii, virtual-pet, casual, relaxing, singleplayer, artificial-intelligence, animals |
 | Cover image | `itch-cover-630x500.png` |
 | Screenshots, in order | `screen-1-title`, `screen-2-pick`, `screen-3-adapter`, `screen-4-trails`, `screen-5-shop`, `screen-6-recap` |
-| Gameplay video | itch.io takes a YouTube or Vimeo link: upload `gameplay.webm` (unlisted is fine) and paste the link |
-| AI disclosure | itch.io asks whether generative AI was used. The team answers this honestly; AI tools helped write parts of the code and text. |
+| Gameplay video | itch.io takes a YouTube or Vimeo link: upload `gameplay.mp4` (unlisted is fine) and paste the link |
+| AI disclosure | **Yes: code and text.** Most of the code and much of the text (README, in-game text, this store copy) was written with Claude, an AI assistant: 29 of the 33 commits on `main` are co-authored by it. Graphics: no; Mandu and all store art are drawn by the game's own code, with no image-generation model. Sound: no; effects are synthesized by the game's code and the music is by Kevin MacLeod. (`docs/concept-art.png` is not used in the listing; confirm its source before ever using it.) |
 
 ### Description
 
@@ -71,7 +71,7 @@ Second line, for places that need a category: *A cozy companion game for picking
 | Screenshots (1280 x 800) | `cws-screen-1` to `cws-screen-4` |
 | Small promo tile (440 x 280) | `cws-small-tile-440x280.png` |
 | Marquee promo tile (1400 x 560) | `cws-marquee-1400x560.png` |
-| Promo video | YouTube link to `trailer.webm` |
+| Promo video | YouTube link to `trailer.mp4` |
 | Single purpose | Suggests which AI model (Claude, ChatGPT or Gemini) fits a prompt, as a companion game. |
 | Permissions | None requested |
 | Remote code | No. The popup loads fonts from Google Fonts (stylesheets and font files, no scripts). |
@@ -91,7 +91,7 @@ Second line, for places that need a category: *A cozy companion game for picking
 >
 > Model ratings are estimates, not live benchmarks. Not affiliated with Anthropic, OpenAI or Google. Music: "Carefree" by Kevin MacLeod (incompetech.com), CC BY 4.0.
 
-## Promotional video (`trailer.webm`, 36 s, 1280 x 720)
+## Promotional video (`trailer.mp4`, 35 s, 1280 x 720, with music)
 
 Times are approximate (within about a second).
 
@@ -107,7 +107,7 @@ Times are approximate (within about a second).
 | 0:28 | Game: Zot! dance | Zot! Zot! Zot! |
 | 0:31 | End card | You bring the prompt. Mandu finds the trail. Play free in your browser · Chrome extension. ethanethernet.github.io/antrouter · No account · No API key |
 
-Every gameplay shot is the real game running unedited. The video is silent; for music, lay "Carefree" (`Carefree.mp3` in the repo, CC BY 4.0, credit Kevin MacLeod, incompetech.com) under it in any editor.
+Every gameplay shot is the real game running unedited. Music: "Carefree" by Kevin MacLeod (incompetech.com), CC BY 4.0, fading in over the first second and out over the last two. Credit it in the video description wherever the video is posted.
 
 ## Poster and hero
 

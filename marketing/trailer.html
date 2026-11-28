@@ -47,6 +47,8 @@ const SAVE={prog:{econ:2,xp:410,crumbs:210,owned:['bow','hat','bandana'],worn:{b
   fams:['Claude','GPT','Gemini'],routes:14,qdone:6,laps:9,quests:[{id:'r5',n:2},{id:'c1',n:0},{id:'s1',n:0}]},belly:{Claude:7,GPT:4,Gemini:5},theme:'light'};
 async function run(){
   await document.fonts.ready;
+  // ?hold: wait for the recorder's go, so the video can be trimmed to the exact start (fonts may load slowly).
+  if(new URLSearchParams(location.search).has('hold')){window.__held=true;await new Promise(r=>window.__go=r)}
   localStorage.clear();for(const k in SAVE)localStorage.setItem('antrouter:'+k,JSON.stringify(SAVE[k]));
   // The game loads behind the title cards, so the trailer opens straight on the first card.
   const f=$('game'), loaded=new Promise(r=>f.onload=r);f.src='../index.html';
