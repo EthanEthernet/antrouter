@@ -4,7 +4,7 @@ Usage (from the repo folder):  python -I marketing/package-itch.py"""
 import os, zipfile
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-FILES = ['index.html', 'extension.html', 'manifest.json', 'Carefree.mp3', 'media/extension-demo.mp4', 'media/extension-demo-poster.jpg']
+FILES = ['index.html', 'extension.html', 'manifest.json', 'RULEBOOK.md', 'Carefree.mp3', 'media/extension-demo.mp4', 'media/extension-demo-poster.jpg']
 DIRS = ['css', 'src', 'icons']
 out = os.path.join(ROOT, 'dist', 'antrouter-itch-html5.zip'); os.makedirs(os.path.dirname(out), exist_ok=True)
 with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
