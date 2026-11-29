@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Fredoka:wght@500..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/app.css?v=12">
-<script src="src/storage.js?v=12"></script>
-<script src="src/theme.js?v=12"></script>
+<link rel="stylesheet" href="css/app.css?v=13">
+<script src="src/storage.js?v=13"></script>
+<script src="src/theme.js?v=13"></script>
 </head>
 <body>
 <div class="wrap">
@@ -27,7 +27,7 @@
   <p class="sub">Type a prompt and Mandu the anteater picks the best model among Claude, GPT and Gemini, shows why and how sure, and learns from your reroutes. Fellow Anteaters: try typing <b>zot</b>.</p>
 
   <section class="card chat" aria-label="Ask Mandu">
-    <div class="plat" id="plat"><span class="meta">Mandu is working in:</span></div>
+    <div class="plat" id="plat"><span class="meta" title="Pick the app you use. Mandu then chooses the right model inside it.">Mandu is working in:</span></div>
     <label for="prompt" style="font-weight:600">Your prompt</label>
     <textarea id="prompt" aria-describedby="kbdHint" placeholder="Ask anything. Mandu will sniff out whether Claude, GPT or Gemini should take it."></textarea>
     <div class="samples" id="samples"></div>
@@ -79,12 +79,12 @@
 
       <section class="panel" role="tabpanel" id="panel-trails" aria-labelledby="tab-trails" tabindex="0" hidden>
         <div class="card">
-          <b class="cardtitle">Mandu's belly</b>
+          <b class="cardtitle" title="Each ant is one routed prompt, in the color of the model it went to.">Mandu's belly</b>
           <div class="meta">Every routed prompt becomes an ant in its model's color.</div>
           <div class="chips" id="bellySplit" style="margin-top:10px"></div>
         </div>
         <div class="card">
-          <b class="cardtitle">Your trails</b>
+          <b class="cardtitle" title="A trail is what Mandu has learned about which model you prefer for one kind of prompt at one difficulty.">Your trails</b>
           <div class="meta">A trail is what Mandu has learned about which model you prefer, for one kind of prompt at one difficulty. Rerouting strengthens it.</div>
           <div id="learned" class="meta" style="margin-top:8px"></div>
         </div>
@@ -102,7 +102,7 @@
           <div class="xpbar"><span id="xpFill" style="width:0%"></span></div>
           <div class="meta" id="xpText"></div>
           <ul class="unlocks" id="unlocks"></ul>
-          <div style="margin-top:12px" class="crumbs" id="crumbs">0 crumbs</div>
+          <div style="margin-top:12px" class="crumbs" id="crumbs" title="Crumbs are points: spend them in the Shop, on second opinions or on forgetting a trail.">0 crumbs</div>
           <div class="meta" style="margin-top:4px">Crumbs are points. You earn the most XP and crumbs by deciding: Good route (+10 XP), rerouting (+10 XP), opening the pick (+5 XP) and finishing a loop (+5 XP). Routing alone pays +4 XP. Spend crumbs on gear, second opinions or forgetting a trail.</div>
           <div class="badges" id="badges"></div>
         </div>
@@ -136,6 +136,7 @@
             <dt>Close call</dt><dd>The top two models scored within a few points, or the prompt's keywords pointed two ways.</dd>
             <dt>Zot</dt><dd>UC Irvine's anteater cheer. Typing it makes Mandu dance; you can turn that off in Settings.</dd>
           </dl>
+          <p class="meta" style="margin-top:10px">Every rule, reward, quest and badge is in the <a href="RULEBOOK.md" target="_blank" rel="noopener">AntRouter rulebook</a>.</p>
         </div>
         <div class="brief ext-link">
           <h2>Mandu as a Chrome extension</h2>
@@ -205,14 +206,14 @@
     <div class="screen-foot"><span class="meta">Your progress is saved. Close the tab whenever you like.</span></div>
   </div>
 </div>
-<script src="src/models.js?v=12"></script>
-<script src="src/audio.js?v=12"></script>
-<script src="src/router.js?v=12"></script>
-<script src="src/game.js?v=12"></script>
-<script src="src/mandu.js?v=12"></script>
-<script src="src/adapter.js?v=12"></script>
-<script src="src/result.js?v=12"></script>
-<script src="src/tour.js?v=12"></script>
-<script src="src/app.js?v=12"></script>
+<script src="src/models.js?v=13"></script>
+<script src="src/audio.js?v=13"></script>
+<script src="src/router.js?v=13"></script>
+<script src="src/game.js?v=13"></script>
+<script src="src/mandu.js?v=13"></script>
+<script src="src/adapter.js?v=13"></script>
+<script src="src/result.js?v=13"></script>
+<script src="src/tour.js?v=13"></script>
+<script src="src/app.js?v=13"></script>
 </body>
 </html>

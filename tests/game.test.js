@@ -262,6 +262,65 @@ test('one scene at a time, and the party hat and graduation cap share the head',
   assert.equal(g.wearing('bow') && g.wearing('grad') && g.wearing('night'), true, 'other slots are untouched');
 });
 
+// Beta content: 15 quests (4 new) and 10 badges (3 new).
+test('the quest pool has 15 quests, including the four Beta quests, and every one is in the rotation', () => {
+  assert.equal(Object.keys(G.QUESTS).length, 15);
+  for (const id of ['pt3', 'np1', 'hd1', 'sg1']) assert.ok(G.QUESTS[id], id);
+  assert.deepEqual(Object.keys(G.QUESTS).sort(), Object.keys(G.QUESTS).sort().filter(id => id === 'r3' || G.QORDER.includes(id)));
+});
+
+const withQuests = (...ids) => G.createGame(memStore({ prog: { econ: 2, quests: ids.map(id => ({ id, n: 0 })) } }));
+
+test('petting Mandu three times finishes "Pet Mandu 3 times"', () => {
+  const g = withQuests('pt3', 'rr1', 'p1');
+  g.petted(); g.petted();
+  assert.equal(g.state().qdone, 0);
+  g.petted();
+  assert.equal(g.state().qdone, 1);
+});
+
+test('letting Mandu nap finishes "Let Mandu nap"', () => {
+  const g = withQuests('np1', 'rr1', 'p1');
+  g.napped();
+  assert.equal(g.state().qdone, 1);
+});
+
+test('only a hard prompt counts for "Route a hard prompt"', () => {
+  const g = withQuests('hd1', 'rr1', 'p1');
+  g.routed('Claude', { platform: 'any', task: 'code', hard: false });
+  assert.equal(g.state().quests.find(q => q.id === 'hd1').n, 0);
+  g.routed('Claude', { platform: 'any', task: 'code', hard: true });
+  assert.equal(g.state().quests.some(q => q.id === 'hd1'), false);
+});
+
+test('sending a suggested prompt finishes "Send a suggestion" and earns Took the tip', () => {
+  const g = withQuests('sg1', 'rr1', 'p1');
+  g.sentSuggestion();
+  assert.equal(g.state().qdone, 1);
+  assert.ok(g.state().badges.includes('tip'));
+});
+
+test('ten completed loops earn the Regular badge', () => {
+  const g = G.createGame(memStore());
+  for (let i = 0; i < 9; i++) g.addLap();
+  assert.ok(!g.state().badges.includes('regular'));
+  g.addLap();
+  assert.ok(g.state().badges.includes('regular'));
+});
+
+test('reaching Lv4 earns Top of the hill', () => {
+  const g = G.createGame(memStore({ prog: { econ: 2, xp: 595 } }));
+  assert.ok(!g.state().badges.includes('top'));
+  g.ratedGood();
+  assert.equal(g.levelInfo().name, 'Trailblazer');
+  assert.ok(g.state().badges.includes('top'));
+});
+
+test('there are 10 badges, each with a name', () => {
+  assert.equal(G.BADGES.length, 10);
+  for (const id of ['tip', 'regular', 'top']) assert.ok(G.BADGES.find(b => b.id === id).n, id);
+});
+
 test('reset wipes progress and emits change', () => {
   const g = G.createGame(memStore({ prog: { xp: 200, crumbs: 99 } }));
   let changes = 0; g.on('change', () => changes++);

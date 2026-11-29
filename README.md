@@ -62,6 +62,10 @@ After you pull new code (or download a fresh ZIP), go to `chrome://extensions` a
 - **"Manifest file is missing or unreadable":** you picked the wrong folder. Choose the one that has `manifest.json` directly inside it.
 - **Music doesn't play:** turn it on in **Settings** (it's off by default). If you used the packaging script, re-run it so `Carefree.mp3` is included.
 
+## Rules
+
+The full rules, rewards, quests, badges, shop and glossary are in [RULEBOOK.md](RULEBOOK.md).
+
 ## What's in the prototype
 
 | Mechanic | What happens |
@@ -77,7 +81,7 @@ After you pull new code (or download a fresh ZIP), go to `chrome://extensions` a
 | **Hand off** | Opens the prompt in Claude or ChatGPT pre-filled. For Gemini, the prompt is copied to paste. |
 | **Launch screen** | The website opens on a title screen with Mandu napping: Start (or Continue with your level and crumbs), the tour, New game and the sound toggle. |
 | **Core loop strip** | Ask → Route → Reveal → Steer → Learn → Reward → Customize lights up as you play. A loop only counts once you decide (Good route or a reroute), and it pays a small bonus. |
-| **Quests** | Three rotating goals that teach every mechanic and pay crumbs. |
+| **Quests** | Three active goals at a time, rotating through a pool of 15 that teach every mechanic and pay crumbs. |
 | **XP and levels** | XP mostly rewards decisions: Good route and rerouting (+10), opening the pick in its app (+5, once per result), finishing a loop (+5). Routing alone pays +4. Levels at 120 / 320 / 600 XP each unlock a routing tool: score bars (Lv2 Forager), free close-call alerts (Lv3 Tracker) and priority dials for quality, speed and cost (Lv4 Trailblazer). |
 | **Crumbs and shop** | Crumbs are points. Spend them on gear (tail bow, party hat, UCI bandana, shades, golden trail, graduation cap), scenes behind Mandu (night sky, desert ant hill, UCI campus; one at a time), second opinions, or forgetting one learned trail (5 crumbs, Trails tab). The whole shop costs 640 crumbs: about 28 routes for a player who decides every loop. |
 | **Care and play** | Pet him, let him nap, type `zot`, or use the terminal lights: red hides Mandu (the session continues), yellow minimizes, green expands. |
@@ -93,6 +97,7 @@ After you pull new code (or download a fresh ZIP), go to `chrome://extensions` a
 
 ```
 index.html                         the app page (website and extension popup)
+RULEBOOK.md                        rules, rewards, quests, badges, shop and glossary
 manifest.json                      Chrome extension manifest (popup = index.html?popup)
 css/app.css                        all styles, including the compact popup layout
 Carefree.mp3                       background music (Kevin MacLeod, CC BY 4.0)

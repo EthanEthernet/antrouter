@@ -11,7 +11,9 @@
    chat:{label:'everyday chat',re:/\b(hey|hi|thanks|help me|should i|advice|recommend|ideas?|feel(?:ing)?|tips|stressed|good (?:morning|afternoon|evening|night))\b/gi}
   };
   const HARD=/\b(step by step|architecture|design|prove|edge cases?|optimi[sz]e|rigorous|in depth|detailed|tradeoffs?|multi-step|from scratch)\b/gi;
-  const SAMPLES=['Fix this off-by-one bug in my Python loop',"What's the capital of Australia?",'Write a short poem about finals week at UCI','Compare fixed vs floating exchange rates for an emerging market, step by step','Summarize this 20-page article into key points','Design the database schema for a ride-share app, handle edge cases'];
+  const SAMPLES=['Fix this off-by-one bug in my Python loop',"What's the capital of Australia?",'Write a short poem about finals week at UCI','Compare fixed vs floating exchange rates for an emerging market, step by step','Summarize this 20-page article into key points','Design the database schema for a ride-share app, handle edge cases',
+   // Beta: one more sample each for code, quick facts, creative writing and everyday chat
+   'Why does my React component re-render on every keystroke?','Who painted the Mona Lisa?','Write a cover letter for a barista job','Any tips for staying calm during finals week?'];
   const W={Q:0.6,S:0.2,C:0.2};
   const LMAX=Math.log(30),LMIN=Math.log(0.9);
 
