@@ -81,7 +81,7 @@
     mandu.routeTo(current.chosen);mandu.queueEat(current.chosen.fam);play('route');
     showTab('route');renderResult();renderTrails();
     loopStep('ask');loopStep('route');if(reduce){loopStep('reveal');loopStep('reward');explainLanding()}
-    game.routed(current.chosen.fam,{platform,task:d.task});
+    game.routed(current.chosen.fam,{platform,task:d.task,hard:d.complexity>=0.7});   // 0.7 = the router's hard band
     if(!reduce&&mandu.busy())setRouteBusy(true);
     // Playtest 3: on laptops and in the popup the pick's buttons (Open in, Good route) landed below the fold.
     $('result').querySelector('.open')?.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'});
@@ -118,7 +118,7 @@
   function bumpAdapter(k){const s=S.get('adapter',{shown:0,accepted:0,edited:0,kept:0});s[k]=(s[k]||0)+1;S.set('adapter',s);renderAdapterStats()}
   // Logged once per result, at hand-off: did the user send the suggestion, an edit of it, or their original?
   function logAdapter(){if(!current||current.adLogged||!A.result.hasSuggestions(current.ad))return;current.adLogged=true;
-    bumpAdapter(!current.useAdapted?'kept':current.edited!=null?'edited':'accepted')}
+    bumpAdapter(!current.useAdapted?'kept':current.edited!=null?'edited':'accepted');if(current.useAdapted)game.sentSuggestion()}
   function onAdapt(what,val){const c=current;if(!c)return;
     if(what==='chip'){c.chips=c.chips.includes(val)?c.chips.filter(x=>x!==val):c.chips.concat(val);c.useAdapted=true;c.edited=null}
     else if(what==='use')c.useAdapted=true;
@@ -297,7 +297,7 @@
   $('prompt').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey))doRoute()});
   $('prompt').addEventListener('input',e=>{if(zotShortcut()&&/(^|[^a-z])zot!?$/i.test(e.target.value))zot();if(e.target.value.trim())loopStep('ask')});
   let keys='';window.addEventListener('keydown',e=>{if(!zotShortcut()||(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName)))return;if(e.key.length!==1)return;keys=(keys+e.key.toLowerCase()).slice(-3);if(keys==='zot')zot()});
-  $('zot').onclick=zot;$('pet').onclick=()=>{play('pet');mandu.pet()};$('nap').onclick=()=>{play('nap');mandu.nap()};$('wake').onclick=()=>mandu.wake();
+  $('zot').onclick=zot;$('pet').onclick=()=>{play('pet');mandu.pet();game.petted()};$('nap').onclick=()=>{play('nap');mandu.nap();game.napped()};$('wake').onclick=()=>mandu.wake();
   $('resetProg').onclick=()=>armed($('resetProg'),()=>{game.reset();toast('Progress reset',true)});
   $('wMax').onclick=()=>{if(term.classList.contains('min'))setMin(false);setMax(!term.classList.contains('max'))};
   $('wMin').onclick=()=>setMin(!term.classList.contains('min'));

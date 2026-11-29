@@ -18,14 +18,17 @@
    {id:'gold',name:'Golden trail',ico:'ж ж',cost:60,lvl:4,desc:'Idle ants glitter gold.'},
    {id:'campus',name:'UCI campus',ico:'▐█▌',cost:140,lvl:4,slot:'scene',desc:'A scene: a blue-and-gold campus skyline with lit windows.'},
    {id:'grad',name:'Graduation cap',ico:'=▀=',cost:150,lvl:4,slot:'head',desc:'A mortarboard with a gold tassel, for a Trailblazer.'}];
-  const BADGES=[{id:'first',n:'First trail'},{id:'reroute',n:'Changed my mind'},{id:'good',n:'Good nose'},{id:'tri',n:'Tri-colony'},{id:'zot',n:'Zot!'},{id:'full',n:'Full belly'},{id:'dress',n:'Dressed up'}];
+  const BADGES=[{id:'first',n:'First trail'},{id:'reroute',n:'Changed my mind'},{id:'good',n:'Good nose'},{id:'tri',n:'Tri-colony'},{id:'zot',n:'Zot!'},{id:'full',n:'Full belly'},{id:'dress',n:'Dressed up'},
+   {id:'tip',n:'Took the tip'},{id:'regular',n:'Regular'},{id:'top',n:'Top of the hill'}];
   const QUESTS={r3:{t:'Route 3 prompts',type:'route',goal:3,rw:8},rr1:{t:'Reroute a pick you disagree with',type:'reroute',goal:1,rw:6},
    g1:{t:'Mark a Good route',type:'good',goal:1,rw:5},p1:{t:'Route inside one app (pick Claude, ChatGPT or Gemini first)',type:'plat',goal:1,rw:6},
    c1:{t:'Route a coding prompt',type:'code',goal:1,rw:5},f3:{t:'Feed Mandu ants from all 3 families',type:'fam',goal:3,rw:10},
    s1:{t:'Buy or put on gear in the shop',type:'gear',goal:1,rw:5},z1:{t:'Make Mandu cheer: type zot',type:'zot',goal:1,rw:3},
    r5:{t:'Route 5 more prompts',type:'route',goal:5,rw:12},o1:{t:'Open a pick in its app',type:'open',goal:1,rw:5},
-   x1:{t:'Spend crumbs on a second opinion or on forgetting a trail',type:'spend',goal:1,rw:4}};
-  const QORDER=['g1','o1','f3','s1','x1','c1','z1','r5','rr1','p1','r3'];
+   x1:{t:'Spend crumbs on a second opinion or on forgetting a trail',type:'spend',goal:1,rw:4},
+   pt3:{t:'Pet Mandu 3 times',type:'pet',goal:3,rw:4},np1:{t:'Let Mandu nap',type:'nap',goal:1,rw:3},
+   hd1:{t:'Route a hard prompt',type:'hard',goal:1,rw:6},sg1:{t:'Send a suggestion: pick Use suggested prompt, then Open in',type:'suggest',goal:1,rw:5}};
+  const QORDER=['g1','o1','f3','pt3','s1','x1','hd1','c1','np1','z1','sg1','r5','rr1','p1','r3'];
   // econ 2 = the doubled level thresholds. Older saves double their XP once on load, so nobody loses a level.
   function freshProg(){return{econ:2,xp:0,crumbs:0,owned:[],worn:{},badges:[],fams:[],routes:0,quests:[{id:'r3',n:0},{id:'rr1',n:0},{id:'p1',n:0}],qdone:0,laps:0}}
   const migrate=v=>{if(!v.econ){v.xp=(+v.xp||0)*2;v.econ=2}return v};
@@ -55,7 +58,9 @@
     function save(){store.set('prog',prog);keepSession();emit('change')}
     function levelInfo(){const i=lvlIndex(prog.xp),L0=LEVELS[i],L1=LEVELS[i+1]||null;return{index:i,name:L0.n,xp:prog.xp,next:L1,progress:L1?(prog.xp-L0.xp)/(L1.xp-L0.xp):1}}
     function award(xp,cr){const before=lvlIndex(prog.xp);prog.xp+=xp;prog.crumbs+=cr;session.earned+=cr;const after=lvlIndex(prog.xp);save();
-      if(after>before)emit('levelup',{name:LEVELS[after].n,feature:LEVELS[after].unlock||'',unlocked:SHOP.filter(s=>s.lvl===after+1).map(s=>s.name)})}
+      if(after>before)emit('levelup',{name:LEVELS[after].n,feature:LEVELS[after].unlock||'',unlocked:SHOP.filter(s=>s.lvl===after+1).map(s=>s.name)});
+      // Top of the hill: any reward at the top level grants it, so players who reached Lv4 before Beta get it too.
+      if(after===LEVELS.length-1)badge('top')}
     const has=feature=>LEVELS.findIndex(l=>l.feature===feature)<=lvlIndex(prog.xp);
     function badge(id){if(prog.badges.includes(id))return;prog.badges.push(id);const b=BADGES.find(x=>x.id===id);award(15,10);emit('toast','Badge: '+b.n+'  +10 crumbs');emit('badge',id)}
     function quest(type,amt,absolute){let changed=false;
@@ -67,7 +72,7 @@
     const addFam=f=>{if(!prog.fams.includes(f))prog.fams.push(f)};
     // XP rewards decisions (Good route, steering, trying the pick, finishing a loop) more than routing volume.
     function routed(fam,ctx){prog.routes++;session.routes++;session.belly[fam]++;addFam(fam);award(4,3);
-      quest('route');if(ctx.platform!=='any')quest('plat');if(ctx.task==='code')quest('code');quest('fam',prog.fams.length,true);
+      quest('route');if(ctx.platform!=='any')quest('plat');if(ctx.task==='code')quest('code');if(ctx.hard)quest('hard');quest('fam',prog.fams.length,true);
       badge('first');if(prog.fams.length>=3)badge('tri');if(prog.routes>=9)badge('full')}
     // Only the first reroute of a result pays, so flipping between chips can't farm XP.
     function rerouted(fam,o){o=o||{};addFam(fam);if(o.from&&session.belly[o.from]>0)session.belly[o.from]--;session.belly[fam]++;
@@ -77,6 +82,10 @@
     function opened(){award(5,2);quest('open')}
     function spend(cost){if(prog.crumbs<cost)return false;prog.crumbs-=cost;session.spent+=cost;save();quest('spend');return true}
     function zotted(){quest('zot');badge('zot')}
+    // Care and play feed the Pet and Nap quests; sending the adapter's suggestion earns Took the tip.
+    function petted(){quest('pet')}
+    function napped(){quest('nap')}
+    function sentSuggestion(){quest('suggest');badge('tip')}
     function canBuy(id){const it=SHOP.find(x=>x.id===id);return!!it&&!prog.owned.includes(id)&&lvlIndex(prog.xp)+1>=it.lvl&&prog.crumbs>=it.cost}
     function buy(id){const it=SHOP.find(x=>x.id===id);if(!canBuy(id))return false;
       prog.crumbs-=it.cost;session.spent+=it.cost;prog.owned.push(id);wearOnly(it);save();quest('gear');badge('dress');return true}
@@ -84,10 +93,10 @@
     function wearOnly(it){if(it.slot)SHOP.forEach(o=>{if(o.slot===it.slot&&o.id!==it.id)prog.worn[o.id]=false});prog.worn[it.id]=true}
     function toggleWear(id){if(!prog.owned.includes(id))return false;if(prog.worn[id])prog.worn[id]=false;else wearOnly(SHOP.find(x=>x.id===id));save();quest('gear');return prog.worn[id]}
     const wearing=id=>!!prog.worn[id];
-    function addLap(){prog.laps++;award(5,3)}
+    function addLap(){prog.laps++;award(5,3);if(prog.laps>=10)badge('regular')}
     function reset(){prog=freshProg();session=snap();save()}
     function reload(){prog=load();resumeSession();emit('change')}
-    return{on,state:()=>prog,levelInfo,has,wearing,routed,rerouted,ratedGood,opened,spend,zotted,canBuy,buy,toggleWear,addLap,reset,reload,startSession,resumeSession,endSession,sessionSummary};
+    return{on,state:()=>prog,levelInfo,has,wearing,routed,rerouted,ratedGood,opened,spend,zotted,petted,napped,sentSuggestion,canBuy,buy,toggleWear,addLap,reset,reload,startSession,resumeSession,endSession,sessionSummary};
   }
-  A.game={createGame,LEVELS,SHOP,BADGES,QUESTS};
+  A.game={createGame,LEVELS,SHOP,BADGES,QUESTS,QORDER};
 })(globalThis.AntRouter = globalThis.AntRouter || {});
