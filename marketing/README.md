@@ -5,9 +5,9 @@ Store art, screenshots, videos and copy for the itch.io page and the Chrome Web 
 | File (in `assets/`) | Size | Use |
 | --- | --- | --- |
 | `itch-cover-630x500.png`, `itch-cover-1260x1000.png` | 630 x 500, 2x | itch.io cover image |
-| `screen-1-title.png` to `screen-6-recap.png` | 1280 x 800 | itch.io screenshots (real game, live build) |
-| `gameplay.mp4` | 1280 x 720, 72 s, music | itch.io gameplay video (unedited play) |
-| `trailer.mp4` | 1280 x 720, 35 s, music | Promotional video; Chrome Web Store promo video |
+| `screen-1-title.png` to `screen-6-recap.png` | 1280 x 800 | itch.io screenshots (real game, v0.3.0) |
+| `gameplay.mp4` | 1280 x 720, 78 s, music | itch.io gameplay video (unedited play) |
+| `trailer.mp4` | 1280 x 720, 36 s, music | Promotional video; Chrome Web Store promo video |
 | `poster-2400x3600.png` | 2400 x 3600 | Poster (24 x 36 in at 100 dpi, 16 x 24 in at 150 dpi) |
 | `hero-1920x1080.png` | 1920 x 1080 | Hero image: website header, banners, video thumbnail |
 | `cws-screen-1.png` to `cws-screen-4.png` | 1280 x 800 | Chrome Web Store screenshots, captioned |
