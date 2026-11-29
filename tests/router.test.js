@@ -5,10 +5,11 @@ require('../src/router.js');
 const { router } = globalThis.AntRouter;
 
 // Captured from the single-file prototype at commit b893370: platform, prompt, task, complexity, ranking, reason
+// Gemini Pro's creative and chat ratings were raised for Beta (docs/model-ratings.md); the two poem rows carry its new score.
 const BASELINE = [
  ['any','Fix this off-by-one bug in my Python loop','code','0.432','sonnet:84 opus:77 gpt:76 gpro:70 haiku:64 gflash:64 gptmini:58','Claude Sonnet is the strongest fit for code at this difficulty.'],
  ['any',"What's the capital of Australia?",'fact','0.214','gflash:68 haiku:64 gptmini:58 gpro:57 sonnet:56 gpt:52 opus:44','A simple quick fact prompt, so a fast, inexpensive model does the job.'],
- ['any','Write a short poem about finals week at UCI','creative','0.336','sonnet:70 opus:67 gpt:57 gpro:54 haiku:53 gflash:49 gptmini:41','Claude Sonnet is the strongest fit for creative writing at this difficulty.'],
+ ['any','Write a short poem about finals week at UCI','creative','0.336','sonnet:70 gpro:70 opus:67 gpt:57 haiku:53 gflash:49 gptmini:41','Claude Sonnet is the strongest fit for creative writing at this difficulty.'],
  ['any','Compare fixed vs floating exchange rates for an emerging market, step by step','reason','0.684','gpt:100 opus:97 sonnet:96 gpro:93 gflash:67 gptmini:60 haiku:49','GPT flagship is the strongest fit for reasoning & analysis at this difficulty.'],
  ['any','Summarize this 20-page article into key points','summarize','0.342','gflash:83 gpro:73 sonnet:68 haiku:65 opus:60 gptmini:58 gpt:57','A simple summarizing prompt, so a fast, inexpensive model does the job.'],
  ['any','Design the database schema for a ride-share app, handle edge cases','code','0.842','opus:100 sonnet:100 gpt:100 gpro:96 haiku:79 gflash:75 gptmini:68','Claude Opus is the strongest fit for code at this difficulty.'],
@@ -26,7 +27,7 @@ const BASELINE = [
  ['chatgpt','Design the database schema for a ride-share app, handle edge cases','code','0.842','gpt:100 gptmini:68',"You're in ChatGPT and this is a hard code prompt, so it's worth ChatGPT's strongest tier."],
  ['gemini','Fix this off-by-one bug in my Python loop','code','0.432','gpro:70 gflash:64',"You're in Gemini and this is a demanding code prompt, so it's worth Gemini's strongest tier."],
  ['gemini',"What's the capital of Australia?",'fact','0.214','gflash:68 gpro:57',"You're in Gemini and this simple quick fact prompt doesn't need more than its fastest, cheapest tier."],
- ['gemini','Write a short poem about finals week at UCI','creative','0.336','gpro:54 gflash:49',"You're in Gemini; this creative writing prompt is simple, but Gemini's strongest tier is clearly better at it."],
+ ['gemini','Write a short poem about finals week at UCI','creative','0.336','gpro:70 gflash:49',"You're in Gemini; this creative writing prompt is simple, but Gemini's strongest tier is clearly better at it."],
  ['gemini','Compare fixed vs floating exchange rates for an emerging market, step by step','reason','0.684','gpro:93 gflash:67',"You're in Gemini and this is a demanding reasoning & analysis prompt, so it's worth Gemini's strongest tier."],
  ['gemini','Summarize this 20-page article into key points','summarize','0.342','gflash:83 gpro:73',"You're in Gemini and this simple summarizing prompt doesn't need more than its fastest, cheapest tier."],
  ['gemini','Design the database schema for a ride-share app, handle edge cases','code','0.842','gpro:96 gflash:75',"You're in Gemini and this is a hard code prompt, so it's worth Gemini's strongest tier."],
@@ -43,8 +44,14 @@ for (const [platform, prompt, task, cx, rank, reason] of BASELINE) {
   });
 }
 
-test('the six sample prompts are unchanged', () => {
-  assert.deepEqual(router.SAMPLES, BASELINE.slice(0, 6).map(r => r[1]));
+test('the six original sample prompts are unchanged, and four Beta samples follow them', () => {
+  assert.deepEqual(router.SAMPLES.slice(0, 6), BASELINE.slice(0, 6).map(r => r[1]));
+  assert.equal(router.SAMPLES.length, 10);
+});
+
+test('each Beta sample prompt routes to the task it was written for', () => {
+  const want = ['code', 'fact', 'creative', 'chat'];
+  router.SAMPLES.slice(6).forEach((p, i) => assert.equal(router.classify(p).task, want[i], p));
 });
 
 test('classify edge cases', () => {
