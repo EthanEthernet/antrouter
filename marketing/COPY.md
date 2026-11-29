@@ -1,6 +1,6 @@
 # AntRouter marketing copy
 
-Every claim here matches the live build (asset tag `?v=12`, extension 0.2.0). Re-check the numbers if the build changes.
+Every claim here matches build v0.3.0 (asset tag `?v=13`, extension 0.3.0). Re-check the numbers if the build changes.
 
 ## Tagline
 
@@ -91,7 +91,7 @@ Second line, for places that need a category: *A cozy companion game for picking
 >
 > Model ratings are estimates, not live benchmarks. Not affiliated with Anthropic, OpenAI or Google. Music: "Carefree" by Kevin MacLeod (incompetech.com), CC BY 4.0.
 
-## Promotional video (`trailer.mp4`, 35 s, 1280 x 720, with music)
+## Promotional video (`trailer.mp4`, 36 s, 1280 x 720, with music)
 
 Times are approximate (within about a second).
 
