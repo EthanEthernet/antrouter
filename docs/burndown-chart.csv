@@ -1,0 +1,124 @@
+Task,Do-er,Priority,Estimate (hours),Week 4,Vertical Slice,Week 6,Alpha,Week 8,Beta,Week 10,Gold Master,Remaining
+Created Time sheet and Activity Tracking Log for team,Ethan,2,1,1,,,,,,,,0
+Started on burn down chart during class time,Kellan,1,1,1,,,,,,,,0
+"Fine tune some aspects of prototype (UI, etc.)",Ethan,1,1.5,1.5,,,,,,,,0
+Worked on Macro Chart,Kellan,1,1.5,1.5,,,,,,,,0
+Worked on creating a document tracking all AI prompts,Chetana,2,2,2,,,,,,,,0
+Meetings,Myleigh,2,1,1,,,,,,,,0
+Meetings,Yuxuan,2,1,1,,,,,,,,0
+Concept and pitch,Everyone,1,1,1,,,,,,,,0
+Design spec,Everyone,1,1,1,,,,,,,,0
+Standup Meeting (Vertical Slice Brainstorm),Everyone,2,1,,1,,,,,,,0
+Standup Meeting (Antrouter Build Brainstorm),Everyone,2,1,,1,,,,,,,0
+Standup Meeting (Team logistics and assignments),Everyone,2,1,,1,,,,,,,0
+Standup Meeting (Github intro),Everyone,2,1,,1,,,,,,,0
+Github Setup,Ethan,1,1.5,,1.5,,,,,,,0
+Prototype Link adjustment,Ethan,1,1,,1,,,,,,,0
+Antrouter debugging,Ethan,1,2,,2,,,,,,,0
+User Story Activities / Game Mechanics,Myleigh,1,2.5,,2.5,,,,,,,0
+Add background music to the website,Yuxuan,2,2,,2,,,,,,,0
+Worked on burndown chart and creating formulas,Chetana,1,3,,3,,,,,,,0
+Worked on macro chart,Kellan,1,3,,3,,,,,,,0
+Worked on Burn Down Form,Yuxuan,1,3,,3,,,,,,,0
+"Built the popup, launch and exit screens, modules and economy",Everyone,1,1,,1,,,,,,,0
+Standup Meeting (Week 6 planning and playtest 2 review),Everyone,2,1,,,1,,,,,,0
+Standup Meeting (Alpha scope and burndown check-in),Everyone,2,1,,,1,,,,,,0
+"Playtest 2 build: confidence levels, decision-based XP, Calm mode",Ethan,1,2,,,2,,,,,,0
+"Wrote Week 6 deliverable doc (build, alpha progress, greybox)",Ethan,1,1,,,1,,,,,,0
+Expanded macro chart into full beat chart (21 beats),Kellan,1,3,,,3,,,,,,0
+Updated burndown chart with Week 6 progress,Chetana,1,1.5,,,1.5,,,,,,0
+Updated code review for antrouter onto github,Chetana,1,1.5,,,1.5,,,,,,0
+Ran playtest 2 sessions and helped implement feedback,Myleigh,1,2,,,2,,,,,,0
+Advanced user activities write-up,Myleigh,2,1,,,1,,,,,,0
+Tested music and sound settings in site and extension,Yuxuan,2,1.5,,,1.5,,,,,,0
+Core route greybox / wireframe review,Yuxuan,1,1.5,,,1.5,,,,,,0
+"Standup Meeting (Alpha scope, mechanics freeze and task split)",Everyone,2,1,,,,1,,,,,0
+Standup Meeting (Alpha doc review and Beta backlog planning),Everyone,2,1,,,,1,,,,,0
+"Built prompt adapter, pasted-text fix and cache busting",Ethan,1,2,,,,2,,,,,0
+Recorded 60-second extension demo video and updated extension guide page,Ethan,2,1,,,,1,,,,,0
+"Updated macro chart to cover all 21 beats, title screen to exit recap",Kellan,1,3,,,,3,,,,,0
+"Wrote How to Play section (core loop, points, levels, crumbs tables)",Kellan,2,1.5,,,,1.5,,,,,0
+Updated burndown chart and milestone schedule for Alpha,Chetana,1,1.5,,,,1.5,,,,,0
+Wrote pitch section and Alpha build status table,Chetana,1,2,,,,2,,,,,0
+Researched published prompting studies for prompt adapter evidence review,Myleigh,2,1,,,,1,,,,,0
+Wrote user experience statement,Myleigh,1,1.5,,,,1.5,,,,,0
+Tested extension in Chrome and ran browser checks of adapter and guide page,Yuxuan,1,1.5,,,,1.5,,,,,0
+Captured screenshots and wrote captions for Alpha doc images,Yuxuan,2,1.5,,,,1.5,,,,,0
+Standup Meeting (reviewed Week 8 submission requirements and assigned tasks for the deliverable),Everyone,2,1,,,,,1,,,,0
+Standup Meeting (reviewed playtest feedback and discussed priorities for Beta and Playtest 3),Everyone,2,1,,,,,1,,,,0
+Compiled the Week 8 deliverable and organized it around the six submission requirements.,Ethan,1,2,,,,,2,,,,0
+Updated the burndown table with actual progress through Nov 9 and forecasted work for Beta and Final.,Ethan,1,1,,,,,1,,,,0
+Updated the Beta and Final backlog with remaining tasks and story-point estimates.,Kellan,1,3,,,,,3,,,,0
+"Documented the guided tour, contextual tips, and starter quests that teach the core mechanics.",Kellan,2,1.5,,,,,1.5,,,,0
+"Documented the playable browser build, GitHub source files, and Chrome extension setup.",Chetana,1,1.5,,,,,1.5,,,,0
+"Documented the title screen, main menu, and first-session flow from Start to the first completed routing loop.",Chetana,1,2,,,,,2,,,,0
+"Summarized the Oct 28 playtest findings, documented fixes and open issues, and outlined the plan for Playtest 3.",Myleigh,1,1,,,,,1,,,,0
+Reviewed the playtest report and flagged open issues.,Myleigh,2,1.5,,,,,1.5,,,,0
+Reviewed the first-time player instructions.,Yuxuan,2,1.5,,,,,1.5,,,,0
+Checked the Week 8 deliverable and flagged gaps.,Yuxuan,2,1.5,,,,,1.5,,,,0
+Ran the Playtest 3 sessions with five tester personas,Everyone,1,1,,,,,1,,,,0
+Standup Meeting (reviewed Beta submission requirements and assigned sections),Everyone,2,1,,,,,,1,,,0
+Standup Meeting (reviewed Playtest 3 results and set priorities for the Beta build),Everyone,2,1,,,,,,1,,,0
+Compiled the Beta submission and organized it around the six requirements.,Ethan,1,2,,,,,,2,,,0
+"Updated the burndown with Beta actuals through Nov 22, the Playtest 3 split, and the classifier scope cut.",Ethan,1,1,,,,,,1,,,0
+Updated the remaining Final backlog (14 points) and logged the macro chart cells that changed for Beta.,Kellan,1,3,,,,,,3,,,0
+"Documented the ancillary materials: title and exit screens, settings, guided tour, rulebook, and glossary.",Kellan,2,1.5,,,,,,1.5,,,0
+"Documented the Beta build and project files: browser build, GitHub repo, extension v0.3.0, and downloads.",Chetana,1,1.5,,,,,,1.5,,,0
+Documented the finalized mechanics and the polish each one got since Alpha.,Chetana,1,2,,,,,,2,,,0
+Summarized the Playtest 3 findings by severity and recorded the fix status for each.,Myleigh,1,1,,,,,,1,,,0
+"Drafted the QA plan: test layers, Beta results, severity scale, exit criteria, and Final schedule.",Myleigh,1,1.5,,,,,,1.5,,,0
+Compiled the content inventory with counts and what was added for Beta.,Yuxuan,1,1.5,,,,,,1.5,,,0
+Checked the Beta submission against the requirements and flagged gaps.,Yuxuan,2,2,,,,,,2,,,0
+Playtest 3 fixes,Everyone,1,1,,,,,,1,,,0
+"Content to 100%: quests, badges and shop items",Everyone,1,1,,,,,,1,,,0
+Checked model ratings against leaderboards,Everyone,2,1,,,,,,1,,,0
+"Wrote and ran the unit tests, router accuracy and browser QA scripts",Everyone,1,1,,,,,,1,,,0
+Standup Meeting (reviewed marketing deliverable requirements and assigned assets),Everyone,2,1,,,,,,,1,,0
+"Standup Meeting (reviewed draft assets, store copy, and trailer cut)",Everyone,2,1,,,,,,,1,,0
+Packaged the itch.io HTML5 upload and tested it embedded the way itch.io serves games.,Ethan,1,1.5,,,,,,,1.5,,0
+Recorded the 78-second gameplay video and the 36-second promotional trailer.,Ethan,2,2,,,,,,,2,,0
+"Wrote the itch.io page text: description, how to play, what's inside, and controls.",Kellan,2,2,,,,,,,2,,0
+"Wrote the trailer shot list and captions, and filled in the itch.io page settings and tags.",Kellan,2,1.5,,,,,,,1.5,,0
+Designed the poster (2400 x 3600) and hero image (1920 x 1080).,Chetana,2,2,,,,,,,2,,0
+"Built the Chrome Web Store listing: promo tile, marquee, captioned screenshots, and store copy.",Chetana,1,1.5,,,,,,,1.5,,0
+"Wrote the tagline, short description, and target platform section.",Myleigh,2,1.5,,,,,,,1.5,,0
+"Wrote the AI disclosure, privacy and data usage text, and checked the music license credit.",Myleigh,1,1.5,,,,,,,1.5,,0
+Captured and ordered the six itch.io screenshots and the cover image.,Yuxuan,2,1.5,,,,,,,1.5,,0
+Checked the marketing doc against the requirements and flagged gaps.,Yuxuan,2,1.5,,,,,,,1.5,,0
+"Standup Meeting (Final plan, bug bash schedule and task split)",Everyone,2,4,,,,,,,,4,0
+Standup Meeting (bug bash results and fix priorities),Everyone,2,4,,,,,,,,4,0
+"Ran unit, router accuracy and browser QA on every PR",Ethan,1,4,,,,,,,,4,0
+Fixed sev-3 and sev-2 bugs from the bug bash,Ethan,1,2,,,,,,,,2,0
+Fixed the four fresh-set router misses and reran accuracy,Ethan,1,1,,,,,,,,1,0
+Wrote the technical section of the final write-up and postmortem,Ethan,1,1,,,,,,,,1,0
+Checked the rulebook against the final build,Kellan,2,2,,,,,,,,2,0
+Checked the macro chart and in-game text against the build,Kellan,2,4,,,,,,,,4,0
+Polished quest and badge wording and the three shop scenes,Kellan,2,3,,,,,,,,3,0
+Wrote the game design section of the final write-up and postmortem,Kellan,1,2,,,,,,,,2,0
+Reviewed PRs and merged fixes,Chetana,1,4,,,,,,,,4,0
+Updated the burndown and issue labels for Final,Chetana,1,2,,,,,,,,2,0
+Wrote the process and burndown section of the final write-up and postmortem,Chetana,1,1,,,,,,,,1,0
+Recruited UCI students for the bug bash,Myleigh,1,2,,,,,,,,2,0
+Ran the bug bash sessions and filed issues,Myleigh,1,4,,,,,,,,4,0
+Wrote the bug bash report and checked each fix with its reporter,Myleigh,1,3,,,,,,,,3,0
+Wrote the playtesting section of the final write-up and postmortem,Myleigh,1,3,,,,,,,,3,0
+Reran extension QA in real Chrome on the content build,Yuxuan,1,3,,,,,,,,3,0
+Wrote a new 20-prompt fresh set for router accuracy,Yuxuan,1,1.5,,,,,,,,1.5,0
+Checked music and sound in the website and the extension,Yuxuan,2,1,,,,,,,,1,0
+Wrote the QA section of the final write-up for team to refer to,Yuxuan,1,2,,,,,,,,2,0
+,,,,,,,,,,,,
+,,,,,,,,,,,,
+People on team,5,,,,,,,,,,,
+,,,,,,,,,,,,
+Summary (hours),Sprint 0,Week 4,Vertical Slice,Week 6,Alpha,Week 8,Beta,Week 10,Gold Master,Remaining,,
+Total,304,19,43,25,26.5,31.5,47,26.5,85.5,0,,
+Remaining,304,285,242,217,190.5,159,112,85.5,0,0,,
+Chetana Remains,59,55,47,42,36.5,30,20.5,15,0,0,,
+Myleigh Remains,59,56,48.5,43.5,39,33.5,25,20,0,0,,
+Kellan Remains,66.5,62,54,49,42.5,35,24.5,19,0,0,,
+Yuxuan Remains,59,56,46,41,36,30,20.5,15.5,0,0,,
+Ethan Remains,60.5,56,46.5,41.5,36.5,30.5,21.5,16,0,0,,
+Priority 1 Remains,143,129,108,95.5,84,68.5,40,35.5,0,0,,
+Priority 2 Remains,161,156,134,121.5,106.5,90.5,72,50,0,0,,
+,,,,,,,,,,,,
+"Priority 1 is work on the product, tests, required deliverable documents and the burndown and macro charts. Priority 2 is meetings, planning, research, marketing assets and polish. Hours are person-hours; ""Everyone"" rows count once per person.",,,,,,,,,,,,
